@@ -1,0 +1,9 @@
+# dsh-plugin-manager bundle patch — 统一插件与 MCP 集成管理。
+#
+# Node 半（exports "."）挂 /plugin-manager/api/* JSON API（清单 + 开关）；
+# 浏览器半（dsh.client，exports "./client"）在 设置 → 插件 增加「管理」标签页。
+# 开关在 profile 的 cordis.patch.yml 末尾写入受管理的 disabled 覆盖区块，
+# profile patch 由启动器监听热重载，改动即时生效（无需重启 dsh web）。
+- insert:
+  - id: plugin-manager
+    name: dsh-plugin-manager
